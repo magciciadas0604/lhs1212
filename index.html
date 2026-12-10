@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1212 法律史年會當日甘特圖</title>
+<meta name="claude:search" content="台灣法律史學會 2026 年會暨「法律的空間」研討會當天（12 月 12 日 12:00 到 19:30）的甘特圖與流程表。橫軸是時間，縱向分成場地、正式議程、會員大會、兆忻、陳昕、于潁三人分工、其他在場人員，可切換只看一個人，看出同一時刻各自在做什麼。手機可雙指縮放、拖曳；點色塊看細節與出處；依時間排序的流程清單、會前與會後待辦都能打勾，勾選互相連動並顯示進度。活動 run sheet、時程表、工作分配表。">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-timeline/8.5.6/vis-timeline-graph2d.min.css">
+<style>
+:root{
+  /* 紙面米灰、墨綠主色、硃砂警示；五個分類各一色相，色塊淺底深字。手機優先：單欄、底部分頁導覽、底部抽屜細節；桌機加頂部導覽與雙欄待辦 */
+  --bg:#f3f2ec; --paper:#ffffff; --paper-2:#f8f7f2; --ink:#1c211e; --muted:#616c66; --line:#dcdbd3; --line-strong:#c5c4ba;
+  --accent:#1f5e4a; --accent-ink:#ffffff; --warn:#b4452c; --warn-soft:#f6e6e0;
+  --c-venue:#8a6f3c; --c-agenda:#1f5e4a; --c-assembly:#355a8f; --c-me:#b4452c; --c-xin:#b8860b; --c-yu:#2a7f8f; --c-people:#6a568f;
+  --font-display:"Noto Serif TC","PingFang TC","Songti TC",serif;
+  --font-body:"Noto Sans TC","PingFang TC","Helvetica Neue",sans-serif;
+  --tap:44px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141719; --paper:#1e2325; --paper-2:#252b2e; --ink:#e9e7e0; --muted:#a6ada7; --line:#333a3d; --line-strong:#485256;
+    --accent:#7fc2a6; --accent-ink:#10231b; --warn:#e38a70; --warn-soft:#3a2520;
+    --c-venue:#d1b47e; --c-agenda:#7fc2a6; --c-assembly:#93b4e6; --c-me:#e38a70; --c-xin:#e6c15a; --c-yu:#6fc3d3; --c-people:#b8a4de;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141719; --paper:#1e2325; --paper-2:#252b2e; --ink:#e9e7e0; --muted:#a6ada7; --line:#333a3d; --line-strong:#485256;
+  --accent:#7fc2a6; --accent-ink:#10231b; --warn:#e38a70; --warn-soft:#3a2520;
+  --c-venue:#d1b47e; --c-agenda:#7fc2a6; --c-assembly:#93b4e6; --c-me:#e38a70; --c-xin:#e6c15a; --c-yu:#6fc3d3; --c-people:#b8a4de;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:56px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;padding:0 0 calc(72px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+a{color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 14px;display:grid;gap:18px}
+.wrap>*{min-width:0}
+
+/* 頂部導覽（桌機） */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1280px;margin:0 auto;padding:8px 14px;display:flex;gap:8px 18px;align-items:center;justify-content:space-between}
+.top .name{font-family:var(--font-display);font-weight:700;font-size:15px;white-space:nowrap}
+.top nav{display:flex;gap:2px}
+.top nav a{text-decoration:none;color:var(--muted);font-size:13.5px;padding:6px 10px;border-radius:999px}
+.top nav a:hover,.top nav a.on{background:var(--paper);color:var(--ink)}
+.top nav a:focus-visible{outline:2px solid var(--accent)}
+.top .prog{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:760px){.top nav{display:none}.top .in{justify-content:space-between;flex-wrap:wrap;gap:2px 10px}.top .prog{white-space:normal;font-size:12px}}
+@media (max-width:420px){.top .prog{display:none}}
+
+/* 底部分頁導覽（手機） */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none;padding-bottom:env(safe-area-inset-bottom)}
+.bottom nav{display:grid;grid-template-columns:repeat(5,1fr)}
+.bottom a{text-decoration:none;color:var(--muted);font-size:11.5px;text-align:center;padding:8px 2px 6px;min-height:var(--tap);display:grid;gap:2px;align-content:center;border-top:2px solid transparent}
+.bottom a b{font-size:15px;font-weight:700;line-height:1.2}
+.bottom a.on{color:var(--accent);border-top-color:var(--accent)}
+@media (max-width:760px){.bottom{display:block}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (min-width:761px){body{padding-bottom:56px}}
+
+header{padding-top:16px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--warn);font-weight:700;margin:0 0 6px}
+header h1{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,2.8vw,30px);margin:0 0 8px;text-wrap:balance;line-height:1.3}
+header .sub{color:var(--muted);margin:0;font-size:14px;max-width:70ch}
+
+/* 人員切換 */
+.who-bar{position:sticky;top:44px;z-index:19;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:8px 0;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+@media (max-width:760px){.who-bar .k.hint-k{display:none}.who-bar{padding:6px 0}}
+.who-bar .k{font-size:12.5px;color:var(--muted)}
+.who-bar #installBtn{min-height:34px;padding:6px 12px;font-size:12.5px}
+.who-bar .sync{margin-left:auto;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
+.who-bar .sync[data-ok="1"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.who-bar .seg button{min-height:40px;padding:8px 14px;font-weight:500}
+.who-bar .seg button[data-person="me"][aria-pressed="true"]{background:var(--c-me);color:#fff}
+.who-bar .seg button[data-person="xin"][aria-pressed="true"]{background:var(--c-xin);color:#fff}
+.who-bar .seg button[data-person="yu"][aria-pressed="true"]{background:var(--c-yu);color:#fff}
+.per{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.per button{font:inherit;text-align:left;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;min-height:44px}
+.per button[aria-pressed="true"]{outline:2px solid var(--pc);outline-offset:-1px}
+.per button b{font-size:14px}.per button span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pchip{display:inline-block;font-style:normal;font-size:11px;color:#fff;background:var(--pc);border-radius:999px;padding:0 7px;line-height:17px;margin-left:4px;font-weight:700}
+body[data-person="me"] table.cross .pc-xin,body[data-person="me"] table.cross .pc-yu,
+body[data-person="xin"] table.cross .pc-me,body[data-person="xin"] table.cross .pc-yu,
+body[data-person="yu"] table.cross .pc-me,body[data-person="yu"] table.cross .pc-xin{display:none}
+body:not([data-person="all"]) table.cross{min-width:0}
+body:not([data-person="all"]) table.cross td:nth-child(3),body:not([data-person="all"]) table.cross th:nth-child(3){display:none}
+
+/* 進度 */
+.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px}
+.pbox .k{font-size:12px;color:var(--muted)}
+.pbox .v{font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}
+.pbox .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.pbox .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.pbox.all .bar i{background:var(--c-me)}
+@media (max-width:480px){.progress{grid-template-columns:1fr 1fr}.pbox.all{grid-column:1/3}}
+
+/* 摘要 */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.fact .k{font-size:12px;color:var(--muted)}
+.fact .v{font-weight:700;font-variant-numeric:tabular-nums;font-size:15.5px;line-height:1.3}
+.fact .s{font-size:11.5px;color:var(--muted)}
+.fact.warn{border-color:color-mix(in srgb,var(--warn) 50%,var(--line));background:var(--warn-soft)}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-family:var(--font-display);font-size:18px;margin:0 0 4px}
+.card .lead{color:var(--muted);font-size:13.5px;margin:0 0 10px;max-width:80ch}
+.rowbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:16px;height:12px;border-radius:3px;display:inline-block;border:1px solid transparent}
+.legend i.flex{background:transparent;border:1.5px dashed var(--muted)}
+.legend i.tbc{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 4px);opacity:.7}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;background:var(--paper);color:var(--muted);border:0;padding:8px 12px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:38px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.danger{color:var(--warn)}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);min-height:38px}
+label.chk input{accent-color:var(--accent);width:18px;height:18px}
+
+/* vis-timeline 外觀覆寫 */
+#tl{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);touch-action:pan-y}
+#tl .vis-timeline{border:0;font-family:var(--font-body);font-size:12.5px}
+#tl .vis-panel.vis-left,#tl .vis-panel.vis-top,#tl .vis-panel.vis-center,#tl .vis-panel.vis-bottom{border-color:var(--line)}
+#tl .vis-time-axis .vis-text{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+#tl .vis-time-axis .vis-text.vis-major{color:var(--ink);font-weight:700}
+#tl .vis-time-axis .vis-grid.vis-minor{border-color:var(--line)}
+#tl .vis-time-axis .vis-grid.vis-major{border-color:var(--line-strong)}
+#tl .vis-labelset .vis-label{border-color:var(--line);color:var(--ink);padding:0}
+#tl .vis-labelset .vis-label .vis-inner{padding:8px 10px 8px 14px;position:relative;display:block}
+#tl .vis-labelset .vis-label .vis-inner::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--lc)}
+#tl .vis-labelset .vis-label b{font-size:13px;display:block}
+#tl .vis-labelset .vis-label small{font-size:11px;color:var(--muted);display:block;line-height:1.3}
+@media (max-width:640px){#tl .vis-labelset .vis-label .vis-inner{padding:8px 6px 8px 12px;max-width:84px;white-space:normal}#tl .vis-labelset .vis-label small{display:none}#tl .vis-labelset .vis-label b{font-size:12.5px;line-height:1.25}}
+#tl .vis-foreground .vis-group{border-color:var(--line)}
+#tl .vis-group.g-alt{background:var(--paper-2)}
+#tl .vis-item{border-radius:6px;border:1px solid color-mix(in srgb,var(--bc) 55%,transparent);background:color-mix(in srgb,var(--bc) 16%,var(--paper));color:var(--ink);box-shadow:inset 4px 0 0 var(--bc);font-size:12.5px;cursor:pointer}
+#tl .vis-item .vis-item-content{padding:4px 8px 4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#tl .vis-item .t{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:6px;font-size:11.5px}
+#tl .vis-item.vis-selected{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--bc),0 3px 10px rgba(0,0,0,.18);z-index:3}
+#tl .vis-item.flex{border-style:dashed;background:color-mix(in srgb,var(--bc) 7%,var(--paper))}
+#tl .vis-item.tbc{background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--bc) 22%,transparent) 6px 8px)}
+#tl .vis-item.done{opacity:.4;text-decoration:line-through}
+#tl .c-venue{--bc:var(--c-venue)} #tl .c-agenda{--bc:var(--c-agenda)} #tl .c-assembly{--bc:var(--c-assembly)} #tl .p-me{--bc:var(--c-me)} #tl .p-xin{--bc:var(--c-xin)} #tl .p-yu{--bc:var(--c-yu)} #tl .c-people{--bc:var(--c-people)}
+#tl .vis-custom-time{background:var(--warn);width:2px;pointer-events:none}
+#tl .vis-custom-time .vis-custom-time-marker{background:var(--warn);color:#fff;font-size:11px;padding:2px 6px;border-radius:0 4px 4px 0;font-weight:700}
+#tl .vis-custom-time.m3 .vis-custom-time-marker{top:22px}
+#tl .vis-current-time{background:var(--accent);width:2px}
+#tl .vis-tooltip{font-family:var(--font-body);font-size:12.5px;background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:6px 8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+
+/* 待定 */
+.tbclist{display:grid;gap:6px}
+.tbclist div{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:13.5px;align-items:baseline}
+.tbclist .who{font-size:12px;color:var(--warn);font-weight:700;white-space:nowrap;min-width:60px}
+
+/* 流程清單 */
+.timeline{display:grid}
+.hourhead{position:sticky;top:46px;z-index:2;background:var(--paper);font-family:var(--font-display);font-weight:700;font-size:15px;padding:10px 0 6px;border-bottom:1px solid var(--line-strong);margin-top:8px;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.hourhead{top:0}}
+.item{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.item.now{background:color-mix(in srgb,var(--accent) 8%,transparent);margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px}
+.item .when{font-variant-numeric:tabular-nums;font-weight:700;font-size:13.5px;line-height:1.45;padding-top:3px}
+.item .when small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.item .main{display:grid;gap:3px}
+.item .ttl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14.5px;font-weight:500}
+.chip{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;line-height:18px;color:#fff;font-weight:700;white-space:nowrap}
+.chip.soft{color:var(--ink);background:var(--paper-2);border:1px solid var(--line)}
+.item .who{font-size:12.5px;color:var(--muted)}
+.item .first{font-size:13.5px}
+.item details{font-size:13.5px}
+.item summary{cursor:pointer;color:var(--accent);font-size:12.5px;list-style:none;display:inline-block;padding:6px 0;min-height:32px}
+.item summary::-webkit-details-marker{display:none}
+.item summary::before{content:"＋ ";}
+.item details[open] summary::before{content:"－ ";}
+.item ul{margin:2px 0 0;padding-left:18px}
+.item li{margin:2px 0}
+.item .src{font-size:12px;color:var(--muted);margin-top:4px}
+.done-toggle{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line-strong);background:var(--paper);cursor:pointer;flex:none;font-size:14px;color:transparent}
+.done-toggle[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.done-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.item.done .ttl span.lbl,.item.done .first{opacity:.5;text-decoration:line-through}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:6px 11px;min-height:34px;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--fc);color:var(--ink);background:color-mix(in srgb,var(--fc) 14%,var(--paper))}
+.filters button:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:480px){.item{grid-template-columns:1fr}.item .when{display:flex;gap:8px;align-items:baseline}.item .when small{display:inline}}
+
+/* 待辦 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.todo{display:grid;gap:2px}
+.todo .row{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:13.5px;padding:8px 4px;border-radius:8px;cursor:pointer}
+.todo .row:hover{background:var(--paper-2)}
+.todo .who{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.todo .tbc{color:var(--warn);font-size:11.5px;font-weight:700;margin-left:6px}
+.todo .row.done .txt{opacity:.5;text-decoration:line-through}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sechead .cnt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 經費 */
+table.money{width:100%;border-collapse:collapse;font-size:13.5px}
+table.money th,table.money td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.money th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;background:var(--paper-2)}
+table.money td.amt{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+table.money th.amt{text-align:right}
+table.money td.payer b{display:inline-block;padding:0 8px;border-radius:999px;line-height:20px;font-size:12.5px;color:#fff;background:var(--pc,var(--muted));white-space:nowrap}
+table.money td.payer b.tbc{background:transparent;color:var(--warn);border:1px dashed var(--warn)}
+table.money tr.sum td{font-weight:700;border-top:2px solid var(--line-strong)}
+table.money small{display:block;color:var(--muted);font-size:12px}
+table.money td.note{font-size:13px}
+@media (max-width:560px){table.money th.note,table.money td.note{display:none}}
+
+/* 交叉表 */
+table.cross{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+table.cross th,table.cross td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.cross th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;background:var(--paper-2)}
+table.cross td.time{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+table.cross tr.break td{background:color-mix(in srgb,var(--c-agenda) 8%,var(--paper))}
+table.cross td .mine{display:grid;gap:4px}
+table.cross td .mine label{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start;cursor:pointer}
+table.cross td .mine label.done span{opacity:.5;text-decoration:line-through}
+table.cross input{accent-color:var(--accent);width:18px;height:18px;margin:1px 0 0}
+
+/* 細節：桌機置中視窗，手機底部抽屜 */
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:min(640px,92vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog .dh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+dialog h3{font-family:var(--font-display);font-size:18px;margin:0;line-height:1.35}
+dialog .db{padding:12px 18px 14px;display:grid;gap:8px;font-size:14px;overflow:auto;max-height:55vh}
+dialog .meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+dialog ul{margin:0;padding-left:20px}
+dialog li{margin:3px 0}
+dialog .src{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+dialog .df{display:flex;justify-content:space-between;gap:8px;padding:0 18px 16px;flex-wrap:wrap}
+dialog .df .btn{flex:1;min-width:100px}
+.x{font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer;flex:none}
+.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){
+  dialog{max-width:100vw;width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;border-bottom:0;max-height:88vh;padding-bottom:env(safe-area-inset-bottom)}
+  dialog .dh::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line-strong);position:absolute;left:50%;top:6px;transform:translateX(-50%)}
+  dialog .dh{position:relative;padding-top:18px}
+}
+
+.notes{font-size:13.5px;color:var(--muted)}
+.notes b{color:var(--ink)}
+.notes ul{margin:6px 0 0;padding-left:20px}
+footer{font-size:12.5px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.show{opacity:1}
+@media (min-width:761px){.toast{bottom:24px}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+@media print{.top,.bottom,.controls,.filters,#tl,.hint,.toast{display:none}body{background:#fff;color:#000;padding:0}.card{border:0;padding:0;break-inside:avoid}.item details{display:block}.item summary{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <span class="name">1212 法律史年會 當日時程</span>
+  <nav aria-label="頁內導覽">
+    <a href="#overview">摘要</a><a href="#money">經費</a><a href="#chart">甘特圖</a><a href="#timeline">流程清單</a><a href="#todo">待辦</a><a href="#cross">交叉表</a><a href="#sources">出處</a>
+  </nav>
+  <span class="prog" id="topProg"></span>
+</div></div>
+
+<div class="wrap">
+
+<header id="overview">
+  <p class="eyebrow">2026 年 12 月 12 日（六）・ 12/10 更新</p>
+  <h1>「法律的空間：戰後台灣的治理、調適與界線」研討會暨 2026 年台灣法律史學會年會</h1>
+  <p class="sub">臺大法律學院霖澤館七樓第一會議室。當天 12:00 到 19:30 的事分成幾列排在同一條時間軸上：場地、正式議程、會員大會、兆忻、陳昕、于潁各自的工作、其他在場的人。橫向看一件事多久，直向看同一時刻誰在做什麼。</p>
+</header>
+
+<div class="who-bar" role="group" aria-label="切換人員">
+  <span class="k">看誰的工作</span>
+  <span class="seg">
+    <button type="button" data-person="all" aria-pressed="true">全部</button>
+    <button type="button" data-person="me">兆忻</button>
+    <button type="button" data-person="xin">陳昕</button>
+    <button type="button" data-person="yu">于潁</button>
+  </span>
+  <span class="k hint-k">切換後，甘特圖、流程清單、待辦、交叉表、進度都只顯示這個人的事。</span>
+  <span class="k sync" id="sync" aria-live="polite"></span>
+  <button class="btn" type="button" id="installBtn" hidden>安裝成桌面 App</button>
+</div>
+
+<section class="per" id="perPerson" aria-label="每人完成數"></section>
+
+<section class="progress" aria-label="完成進度">
+  <div class="pbox all"><span class="k" id="pWho">當天的工作</span><span class="v" id="pMe">0 / 0</span><span class="bar"><i id="bMe"></i></span></div>
+  <div class="pbox"><span class="k">會前待辦</span><span class="v" id="pPre">0 / 0</span><span class="bar"><i id="bPre"></i></span></div>
+  <div class="pbox"><span class="k">會後待辦</span><span class="v" id="pPost">0 / 0</span><span class="bar"><i id="bPost"></i></span></div>
+</section>
+
+<section class="facts" aria-label="重點數字">
+  <div class="fact"><span class="k">場地借用</span><span class="v">13:00–18:00</span><span class="s">場佈 12:00 起，暫訂，前一場若延後會順延</span></div>
+  <div class="fact"><span class="k">對外公告</span><span class="v">13:00–17:00</span><span class="s">會員大會 16:00 起，限會員</span></div>
+  <div class="fact"><span class="k">研討會報名</span><span class="v">59 人</span><span class="s">表單 64 筆去重；另估 15 位老師會員，茶點以 60 人備</span></div>
+  <div class="fact"><span class="k">會員大會名單</span><span class="v">33 位</span><span class="s">會員大會簽到表已製作</span></div>
+  <div class="fact"><span class="k">講者費</span><span class="v">3 × 3,000 元</span><span class="s">現金，當天交付並簽領據</span></div>
+  <div class="fact"><span class="k">茶點</span><span class="v">世紀茶點 60 份</span><span class="s">6,800 元，韻如老師代墊；送達時間待確認</span></div>
+  <div class="fact"><span class="k">晚餐</span><span class="v">貝倫坊 17:30</span><span class="s">已訂 20 位，預估 15–16 位</span></div>
+  <div class="fact"><span class="k">工讀生</span><span class="v">詹于潁</span><span class="s">機動調度：桌牌海報、報到、茶點搬運、換場、場復；發表時進場聽</span></div>
+  <div class="fact warn"><span class="k">最緊的時段</span><span class="v">17:00–17:25</span><span class="s">散會後三人一起場復，17:25 一起出發去晚餐</span></div>
+</section>
+
+<section class="card" id="money">
+  <h2>經費支出者</h2>
+  <p class="lead">每筆錢事前或當天由誰先出，會後報帳時一次對、一次匯。金額是目前知道的數字，有變動告訴我。手機上看不到說明欄，轉橫向或用桌機看完整。</p>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+    <table class="money" id="moneyTable">
+      <thead><tr><th>項目</th><th class="amt">金額</th><th>支出者</th><th class="note">說明</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="chart">
+  <h2>當日甘特圖</h2>
+  <p class="lead">手機：用上方時段按鈕切換，或兩指縮放、單指左右拖曳。桌機：滾輪左右捲、Ctrl + 滾輪縮放。點色塊看細節、負責人、出處，也能在那裡打勾。實線是固定時段，虛線是彈性或持續，斜紋是時間還沒定。兩人共同的工作會同時出現在兩人的列上，勾一次兩邊都完成。</p>
+  <div class="rowbar">
+    <div class="legend" id="legend"></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="顯示範圍">
+        <button type="button" data-win="all" aria-pressed="false">全部</button>
+        <button type="button" data-win="12,14" aria-pressed="true">12–14</button>
+        <button type="button" data-win="14,16">14–16</button>
+        <button type="button" data-win="16,18">16–18</button>
+        <button type="button" data-win="17:30,19:30">晚餐</button>
+      </span>
+      <button class="btn" type="button" id="toNow">跳到現在</button>
+      <label class="chk"><input type="checkbox" id="ctxRows" checked>單人檢視也顯示議程等其他列</label>
+    </div>
+  </div>
+  <div id="tl" aria-label="甘特圖"></div>
+  <p class="hint">在任何地方打勾，這裡的色塊、流程清單、交叉表與彈出細節都會同步劃掉；勾選存在伺服器上，別人的手機也會跟著更新。</p>
+</section>
+
+<section class="card" id="tbc">
+  <h2>還沒定案的事</h2>
+  <p class="lead">圖上畫斜紋的項目，加上討論裡尚未拍板的決定。定案後告訴我，我更新圖。</p>
+  <div class="tbclist" id="tbclist"></div>
+</section>
+
+<section class="card" id="timeline">
+  <div class="sechead"><h2>流程清單（依時間）</h2><span class="cnt" id="cntList"></span></div>
+  <p class="lead">所有分類合併後依開始時間排列。當天拿手機看這一段最方便；工作項目左邊的方格可以打勾，上方切換人員後只剩那個人的工作。</p>
+  <div class="rowbar">
+    <div class="filters" id="filters" role="group" aria-label="篩選分類"></div>
+    <button class="btn" type="button" id="listNow">捲到現在</button>
+  </div>
+  <div class="timeline" id="list"></div>
+</section>
+
+<section id="todo" class="two">
+  <div class="card">
+    <div class="sechead"><h2>會前待辦（12/10 三 ～ 12/11 五）</h2><span class="cnt" id="cntPre"></span></div>
+    <p class="lead">依工作小組 Messenger 討論整理；日期與負責人在每項下方，切換人員後只顯示該人的。</p>
+    <div class="todo" id="pre"></div>
+  </div>
+  <div class="card">
+    <div class="sechead"><h2>會後待辦（12/13 起）</h2><span class="cnt" id="cntPost"></span></div>
+    <p class="lead">當天結束不等於結束，這些是討論裡已經提到要收尾的事。</p>
+    <div class="todo" id="post"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn danger" type="button" id="resetAll">清除所有勾選</button>
+      <span class="notes" id="resetNote"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="cross">
+  <div class="rowbar">
+    <div><h2>時段交叉表</h2><p class="lead" style="margin:0">以正式議程為列，三人各一欄，看同一時段誰在做什麼。表裡的勾選和其他地方同步；切換人員後只留一欄。</p></div>
+    <button class="btn" id="copyTable" type="button">複製成純文字</button>
+  </div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+    <table class="cross" id="crossTable">
+      <thead><tr><th style="width:104px">時間</th><th>正式議程</th><th>台上 / 主持</th><th>我同時要做的事</th><th>在場 / 支援</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card notes" id="sources">
+  <h2>資料出處與假設</h2>
+  <ul>
+    <li><b>正式議程、茶點、會員大會 16:00 起</b>：台灣法律史學會 12/7、12/9 寄給會員的提醒信。</li>
+    <li><b>場地 13:00–18:00、場佈 12:00–13:00、費用 8,750 元、Type-C / HDMI 提醒</b>：與法律學院場地助理 9/8 到 11/9 的往返信。原借到 17:00，10/12 應陳韻如老師要求延至 18:00。</li>
+    <li><b>會員大會各案</b>：雲端硬碟「2026 年會員大會暨理監事大會議流程暨會務報告內容」（12/10 更新版）。各案分鐘數依一小時平均推估。</li>
+    <li><b>茶點、晚餐、講者費現金、會費對帳、會務報告待確認、宣傳</b>：12/10 整理的工作小組 Messenger 討論（11/13–12/10）。</li>
+    <li><b>報名 59 人、會員 33 位</b>：12/10 製作的兩份簽到表。<b>桌牌四張</b>：「2026 法律史年會桌牌」PDF。</li>
+    <li><b>經費支出者（場地及設備、茶點 6,800 韻如老師；海報 1,100 兆忻）</b>：你 12/10 告知；講者費、晚餐、列印的支出者是依討論內容推估或尚待確認。</li>
+    <li><b>週五領設備、工讀生詹于潁機動調度、三人分工、散會後一起離開</b>：你 12/10 告知；陳昕的到場時間與各崗位分配是依討論內容的推估，請再與她核對。</li>
+    <li><b>假設</b>：茶點送達時間未定，暫放 14:00–14:50；主持人與發表人到場以 12:45 推估；晚餐結束以 19:30 推估。</li>
+    <li><b>時間軸元件</b>：vis-timeline 8.5.6（GitHub visjs/vis-timeline，MIT／Apache-2.0 雙授權），自 cdnjs 載入。</li>
+  </ul>
+</section>
+
+<footer>製作日 2026 年 12 月 10 日。議程或場地若有變動，以學會與法律學院最新通知為準。</footer>
+</div>
+
+<div class="bottom"><nav aria-label="分頁">
+  <a href="#overview"><b>摘要</b><span>重點</span></a>
+  <a href="#chart"><b>圖</b><span>甘特圖</span></a>
+  <a href="#timeline"><b>清單</b><span>依時間</span></a>
+  <a href="#todo"><b>待辦</b><span>會前／後</span></a>
+  <a href="#cross"><b>表</b><span>交叉表</span></a>
+</nav></div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dh"><h3 id="dlgTitle"></h3><button class="x" id="dlgClose" type="button" aria-label="關閉">✕</button></div>
+  <div class="db" id="dlgBody"></div>
+  <div class="df"><button class="btn" id="dlgPrev" type="button">← 上一項</button><button class="btn" id="dlgDone" type="button" hidden>標記完成</button><button class="btn" id="dlgNext" type="button">下一項 →</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis-timeline/8.5.6/vis-timeline-graph2d.min.js"></script>
+<script>
+(function(){
+  const START=12*60, END=19*60+30;
+  const DAY=[2026,11,12];
+  const t=(h,m)=>h*60+(m||0);
+  const fmt=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+  const toDate=m=>new Date(DAY[0],DAY[1],DAY[2],Math.floor(m/60),m%60);
+  const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes();};
+  const isDay=()=>{const d=new Date();return d.getFullYear()===DAY[0]&&d.getMonth()===DAY[1]&&d.getDate()===DAY[2];};
+
+  const PEOPLE={
+    me: {name:'兆忻', full:'張兆忻（法社中心助理，統籌）', color:'var(--c-me)'},
+    xin:{name:'陳昕', full:'陳昕（學會秘書：帳務、茶點、紀錄）', color:'var(--c-xin)'},
+    yu: {name:'于潁', full:'詹于潁（工讀生：機動調度）', color:'var(--c-yu)'},
+  };
+  const CATS={
+    venue:   {name:'場地',     sub:'借用、場佈、歸還',           color:'var(--c-venue)'},
+    agenda:  {name:'正式議程', sub:'對外公告版',                 color:'var(--c-agenda)'},
+    assembly:{name:'會員大會', sub:'16:00–17:00 內部各案（推估）', color:'var(--c-assembly)'},
+    work:    {name:'工作分工', sub:'兆忻・陳昕・于潁',           color:'var(--c-me)'},
+    people:  {name:'其他在場', sub:'老師、講者、服務人員',       color:'var(--c-people)'},
+  };
+  const SRC={
+    mail:'學會提醒信（12/7、12/9）',
+    venue:'法律學院場地助理回信（9/9、10/13、11/9）',
+    agenda:'會員大會議流程暨會務報告（12/10 更新版）',
+    sheet:'簽到表（12/10 製作）',
+    plate:'2026 法律史年會桌牌 PDF',
+    receipt:'法律史學會會費收據 PDF',
+    poster:'活動海報與法學院公告信（12/7）',
+    msg:'工作小組 Messenger 討論整理（11/13–12/10）',
+    you:'你 12/10 告知（領設備、工讀生）',
+    est:'推估'
+  };
+
+  // 任務：cat 分類｜p 負責人（work 才有）｜s,e 分鐘｜label｜who｜first 一句話｜items 細節｜src 出處｜flex 彈性｜tbc 待定
+  const T=[
+    // 場地
+    {cat:'venue',s:t(12,0),e:t(13,0),label:'場佈時段（暫訂）',who:'法律學院場地服務人員開門',first:'12:00 才能進場；若前一場活動延後，場佈時間會往後挪。',items:['第一會議室在霖澤館七樓。','到場前先確認前一場是否準時結束。'],src:['venue']},
+    {cat:'venue',s:t(13,0),e:t(18,0),label:'場地正式借用',who:'法社中心（借用單位）',first:'原借 13:00–17:00，10/12 應陳韻如老師要求延至 18:00。',items:['費用 8,750 元：場地費與工作費轉入代碼 115KA073；設備費（簡報筆）115KC048。','半日服務人員（非上班時間）。','場地費由陳韻如老師先代墊，會後一次報帳。'],src:['venue','msg']},
+    {cat:'venue',s:t(17,0),e:t(17,25),label:'收尾：三人一起場復，17:25 一起離開',who:'兆忻、陳昕、于潁',first:'場地借到 18:00，但晚餐 17:30；散會後三人一起場復，收完一起走去餐廳。',items:['若會員大會延長，場復與出發時間跟著延後，先打電話跟貝倫坊說晚到。','離場前與場地服務人員交接，不留人。'],src:['venue','msg','you']},
+
+    // 正式議程
+    {cat:'agenda',s:t(13,0),e:t(13,10),label:'報到',who:'全體',first:'研討會簽到表 59 人；會員另簽會員大會簽到表。',items:['報到只排 10 分鐘，實際會延到開場後，報到桌至少守到 13:30。'],src:['mail','sheet']},
+    {cat:'agenda',s:t(13,10),e:t(13,20),label:'開場',who:'主持人 王泰升教授',first:'國立臺灣大學講座教授。',items:[],src:['mail']},
+    {cat:'agenda',s:t(13,20),e:t(13,50),label:'發表一　郭詠華',who:'郭詠華 助理教授（陽明交大科法所）',first:'戰後台灣傳染病防治的法律史考察：以 1946 年與 1962 年霍亂疫情為中心。',items:['30 分鐘，25 分時提示。'],src:['mail','poster']},
+    {cat:'agenda',s:t(13,50),e:t(14,20),label:'發表二　陳柏良',who:'陳柏良 副教授（政大創新國際學院暨法學院）',first:'威權統治下地方自治何以存續？中華民國憲政體制下台灣地方自治之歷史考察（1945–1998）。',items:['30 分鐘，25 分時提示。'],src:['mail','poster']},
+    {cat:'agenda',s:t(14,20),e:t(14,50),label:'發表三　林政佑',who:'林政佑 助研究員（中研院臺史所）',first:'1950–1960 年代政治案件辯護人的訴訟策略探討。',items:['30 分鐘，25 分時提示。','林政佑同時是學會理事，會留到會員大會。'],src:['mail','poster','agenda']},
+    {cat:'agenda',s:t(14,50),e:t(15,0),label:'茶敘與休息',who:'全體',first:'會中備有茶點（世紀茶點，60 人份）。',items:[],src:['mail','msg']},
+    {cat:'agenda',s:t(15,0),e:t(15,50),label:'綜合討論',who:'王泰升 主持，三位發表人',first:'50 分鐘。',items:[],src:['mail']},
+    {cat:'agenda',s:t(15,50),e:t(16,0),label:'休息、非會員離場',who:'',first:'研討會到此結束，會員留下。',items:[],src:['mail']},
+    {cat:'agenda',s:t(16,0),e:t(17,0),label:'會員大會（限會員）',who:'主持人 劉恆妏 理事長',first:'各案細節見「會員大會」這一列。',items:[],src:['mail','agenda']},
+    {cat:'agenda',s:t(17,30),e:t(19,30),label:'晚餐　貝倫坊',who:'老師、講者、會員、學生',flex:true,first:'17:30，已訂 20 位；預估 15–16 位，12 月截止後再調整。',items:['餐廳希望先點餐，菜色限 10 項內；陳昕尚未答應，等老師們意見。','可在王老師學生社團發文統計點餐。','郭晴已再確認是否留下吃飯。','結束時間 19:30 為推估。'],src:['msg','est']},
+
+    // 會員大會（推估）
+    {cat:'assembly',s:t(16,0),e:t(16,5),label:'主席致詞',who:'劉恆妏',est:true,first:'一、主席致詞。',items:[],src:['agenda']},
+    {cat:'assembly',s:t(16,5),e:t(16,10),label:'確認上次紀錄',who:'劉恆妏',est:true,first:'二、宣讀及確認 2026/1/9 理監事會暨會員大會紀錄（附件一）。',items:['陳韻如老師說這次會請全體出席會員確認。'],src:['agenda','msg']},
+    {cat:'assembly',s:t(16,10),e:t(16,20),label:'秘書長工作報告',who:'秘書長',est:true,tbc:true,first:'3/27「日治臺灣法」研討會、12/12 本次年會。',items:['待確認：是否也列 11/27 法社中心王世安演講。'],src:['agenda','msg']},
+    {cat:'assembly',s:t(16,20),e:t(16,35),label:'第一案　2026 年收支結算',who:'理事會提出，會員大會審核',est:true,tbc:true,first:'截至 11/30 結餘 326,457 元；扣除未付 19,000 元後實為 307,457 元。',items:['支出 39,000 元：秘書薪資 24,000（10,000 未付）、3/27 講者費 6,000、本次講者費 9,000（未付）。','收入 344,457 元：期初 300,218、會費 36,800、捐款 6,000、利息 1,339、其他 100。','待確認：轉帳會費只核到 7/27，之後的要等林老師換新提款卡、提供存摺。','待確認：三位講者費是否照惠先學姐以前的方式列。'],src:['agenda','msg']},
+    {cat:'assembly',s:t(16,35),e:t(16,45),label:'第二案　明年研討會形式與主題',who:'全體會員',est:true,first:'上次決議方向：博碩士論文公開發表、會員聯合議題討論發表。',items:[],src:['agenda']},
+    {cat:'assembly',s:t(16,45),e:t(16,50),label:'第三案　新會員郭晴入會',who:'全體會員',est:true,first:'郭晴（PwC）報名本次研討會，填「不確定是否會員」。',items:['陳昕 12/3 整理收據確認她未曾入會；陳韻如老師 11/24 同意列入本次議程。'],src:['agenda','sheet','msg']},
+    {cat:'assembly',s:t(16,50),e:t(17,0),label:'臨時動議、散會',who:'劉恆妏',est:true,first:'五、臨時動議。六、散會。',items:[],src:['agenda']},
+
+    // 工作分工（p：me 兆忻、xin 陳昕、yu 于潁）
+    {cat:'work',p:['me'],s:t(12,0),e:t(12,10),label:'進場、開燈開空調、找服務人員',first:'兆忻一人負責，帶週五領好的筆電、簡報筆、時數章、桌牌與海報；于潁到場後跟兆忻拿桌牌海報開始擺。',items:['先確認前一場已結束、場地已淨空。','與服務人員對設備位置、麥克風數量、離場流程。'],src:['venue','you']},
+    {cat:'work',p:['me'],s:t(12,10),e:t(12,25),label:'投影、麥克風、簡報筆測試',first:'筆電接 Type-C（建議）或 HDMI；螢幕解析度調到建議值。',items:['三位發表人的簡報檔先存在現場筆電，各開一次確認字體。','測有線、無線麥克風各一支；簡報筆換頁與雷射。','投影先打上海報或議程頁當待機畫面。'],src:['venue']},
+    {cat:'work',p:['yu','xin'],s:t(12,10),e:t(12,40),label:'桌牌、海報（跟兆忻拿）',first:'桌牌與海報都在兆忻那邊，于潁到場後先跟兆忻拿；陳昕到場後（推估 12:30）一起擺。桌牌四張：王泰升（主持人）、郭詠華、陳柏良、林政佑。',items:['主桌排法：主持人居中，三位發表人依發表順序。','海報貼會議室門口。沒有指示牌。','完成後回報兆忻。'],src:['plate','poster','you']},
+    {cat:'work',p:['xin','me'],s:t(12,30),e:t(12,45),label:'帳務用品交接：收據本、印章、關防、零錢、轉帳名單',first:'陳昕 12:30 到場（推估），與兆忻核對帳務用品。',items:['會費：一般 2,000、學生 200；新入會另加入會費 1,000 / 學生 200。','「已來信說轉帳」名單（吳宗謀轉知、林峰寧、魏啟翔等）放報到桌，避免重複收費；查不到的先登記不收現金。','陳昕沒有提款卡，當天只收現金與登記。'],src:['receipt','mail','msg','est']},
+    {cat:'work',p:['yu','me','xin'],s:t(12,40),e:t(12,55),label:'報到桌佈置：兩份簽到表（跟兆忻拿）',first:'研討會簽到表（59 人）與會員大會簽到表（33 位）都在兆忻那邊，于潁跟兆忻拿來擺，陳昕一起佈置、順手把收據本與轉帳名單放上桌。紙本會務報告不放報到桌，16:00 開會時才發。',items:['時數章兆忻自己留著，報到時不蓋。','筆、名牌貼紙、備用簽到空白頁。'],src:['sheet','agenda','you']},
+    {cat:'work',p:['me'],s:t(12,55),e:t(13,5),label:'接待主持人與發表人、收檔案、送水',tbc:true,first:'收講者檔案、帶到主桌、放瓶裝水。',items:['陳昕 12/9 提議另備幾瓶水給講者，數量待確認。'],src:['msg','est']},
+    {cat:'work',p:['yu'],s:t(13,0),e:t(13,30),label:'報到：簽到、指引座位',first:'守簽到表，請來賓簽名並指引入座；會員提醒另簽會員大會簽到表。',items:['13:30 後遲到者自行簽到，不用留人在門口。'],src:['mail','sheet']},
+    {cat:'work',p:['xin'],s:t(13,0),e:t(13,30),label:'報到：收會費、登記、對轉帳名單',first:'現場繳費者收現金並登記；來信說已轉帳者對名單，查不到的只登記。',items:['收到的現金放款箱，與收據存根同步。'],src:['mail','receipt','msg']},
+    {cat:'work',p:['me'],s:t(13,0),e:t(13,30),label:'報到：開收據、蓋章；13:10 提醒主持人開場',first:'收據勾「年度常會年費」或「入會費」，蓋理事長、經手人章與關防。',items:['13:10 到主桌提醒王老師可以開場，報到桌交給于潁與陳昕。'],src:['receipt','mail']},
+    {cat:'work',p:['me'],s:t(13,30),e:t(14,50),label:'場控：計時提示、拍照',flex:true,first:'每場 30 分鐘，25 分時舉牌或遞紙條。',items:['拍活動照，供會務報告與臉書。'],src:['mail']},
+    {cat:'work',p:['yu'],s:t(13,30),e:t(14,50),label:'進場聽發表；茶點送達時再出去接',flex:true,first:'不用守報到桌，進會議室聽發表；報到桌留簽到表與一張「請自行簽到」告示給遲到者。',items:['報到桌告示已做好：<a href="sign.html" target="_blank" rel="noopener">「請自行簽到」A4 告示（點開列印）</a>。','坐靠門邊，茶點送達時方便出去搬。','茶敘時再補看一次簽到表有沒有漏簽。'],src:['you','msg']},
+    {cat:'work',p:['xin'],s:t(13,30),e:t(14,0),label:'會費初步對帳：現金對收據存根',first:'報到尖峰後先把現金、收據存根、登記表對一次。',items:['未核對的轉帳者列成清單，會後補查。'],src:['msg','receipt']},
+    {cat:'work',p:['xin','yu'],s:t(14,0),e:t(14,50),label:'茶點送達：聯絡店家、借推車、搬上七樓、擺杯子',flex:true,tbc:true,first:'世紀茶點 60 人份、預算 7,000 元；送達時間還沒定，暫放這段。陳昕對店家，于潁搬運。',items:['送達時向一樓警衛借推車上七樓。','杯子數量陳昕還在確認。','14:45 前擺到會議室後方或走廊，14:50 茶敘開始。'],src:['msg','mail','est']},
+    {cat:'work',p:['me','xin','yu'],s:t(14,50),e:t(15,0),label:'茶敘：補簽到（于潁）、巡場（兆忻）；補收會費時間待定',tbc:true,first:'于潁補看簽到表，兆忻巡場。要不要在茶敘補收會費、還是另找時間，還沒定。',items:['補收會費的時間定了之後，陳昕這格再補上。','兆忻順便確認講者下半場需求。'],src:['mail','you']},
+    {cat:'work',p:['xin','me'],s:t(15,0),e:t(15,50),label:'講者費現金交付、簽領據',flex:true,first:'三位發表人各 3,000 元現金；陳昕 12/9 已請老師們準備現金，兆忻備領據三張。',items:['領據留存，會後報帳用。','趁綜合討論前後空檔逐一交付。'],src:['msg','agenda']},
+    {cat:'work',p:['yu'],s:t(15,50),e:t(16,5),label:'換場：收研討會簽到表、引導要蓋章的人找兆忻',first:'收回研討會簽到表交兆忻；要蓋時數章的人請他們去找兆忻，于潁不蓋。',items:['順手引導非會員離場、整理門口。'],src:['sheet','poster','you']},
+    {cat:'work',p:['me'],s:t(15,50),e:t(16,5),label:'換場：蓋時數章、切投影到會務報告、發紙本、核對會員簽到',first:'演講結束要蓋時數章的人來找兆忻蓋；投影切到會務報告與收支結算表；核對會員大會簽到表。',items:['時數章只在這時候蓋，報到時不蓋。','紙本會務報告這時才發給在場會員，不先放報到桌。'],src:['agenda','sheet']},
+    {cat:'work',p:['xin'],s:t(16,0),e:t(17,0),label:'會員大會紀錄',first:'記錄主席致詞、各案決議、新會員申請、臨時動議。',items:['第一案若被問到明細，結算表第 1–2 頁有逐項數字。','會後整理成正式紀錄。'],src:['agenda','msg']},
+    {cat:'work',p:['me'],s:t(16,0),e:t(17,0),label:'會員大會備詢、新會員繳費',flex:true,first:'第三案若通過，郭晴當場可繳入會費與年費。',items:['投影翻頁配合主持人。'],src:['agenda','msg']},
+    {cat:'work',p:['yu','me'],s:t(16,0),e:t(17,0),label:'門口留守、整理茶點區、預備場復',flex:true,first:'兆忻和于潁一起：會員大會限會員，門口留人；順手收茶點區、先收海報，散會後能更快收完一起走。兆忻視大會進行狀況來回。',items:['先把海報、指示牌收下，桌牌等散會再收。'],src:['msg']},
+    {cat:'work',p:['me','xin'],s:t(17,0),e:t(17,25),label:'場復（帳務）：款箱、簽到表、領據，點現金、對帳',first:'趕 17:30 晚餐，只有 25 分鐘；兆忻收簽到表與領據，陳昕點現金入帳，三人同時進行。',items:['兩份簽到表拍照備份。','簡報筆、筆電、時數章由兆忻帶回，依借用規定歸還。'],src:['venue','receipt','msg']},
+    {cat:'work',p:['me','xin','yu'],s:t(17,0),e:t(17,25),label:'場復（場地）：收桌牌海報、杯盤、關設備、交接服務人員',first:'三人一起收，帳務收好就來幫忙場地；收完 17:25 兆忻與陳昕出發去餐廳，于潁要不要一起去晚餐由她決定。',items:['收桌牌、海報、指示牌、杯盤茶點殘餘；關投影、空調、燈。','與場地服務人員交接後三人一起離開。'],src:['venue','msg','you']},
+    {cat:'work',p:['me','xin'],s:t(17,30),e:t(19,30),label:'晚餐：點餐名單交店家、確認人數、記臨時支出',flex:true,first:'把事先統計的點餐名單交給貝倫坊，確認實到人數。',items:['當天臨時支出單據收齊；韻如老師代墊的 8,750 + 6,800 會後一次匯給老師。晚餐由誰先付還沒定。'],src:['msg']},
+
+    // 其他在場
+    {cat:'people',s:t(12,45),e:t(16,0),label:'主持人 王泰升',who:'王泰升',flex:true,first:'建議 12:45 前到，試麥克風；主持到綜合討論結束。',items:['若為會員會留到會員大會。'],src:['mail','est']},
+    {cat:'people',s:t(12,45),e:t(16,0),label:'發表人 郭詠華、陳柏良、林政佑',who:'三位發表人',flex:true,first:'建議 12:45 前到，交檔案、試投影。',items:['林政佑為理事，會留到會員大會。'],src:['mail','agenda','est']},
+    {cat:'people',s:t(13,0),e:t(19,30),label:'理事長 劉恆妏（主持會員大會）',who:'劉恆妏',flex:true,first:'會員大會主持人；工作小組成員。',items:[],src:['agenda','msg']},
+    {cat:'people',s:t(12,30),e:t(19,30),label:'陳韻如老師（工作小組、代墊場地費與茶點）',who:'陳韻如',flex:true,first:'場地及設備 8,750 元、茶點 6,800 元由老師先代墊，會後一次報帳、一次匯給老師。',items:[],src:['msg']},
+    {cat:'people',s:t(12,0),e:t(18,0),label:'法律學院場地服務人員（半日）',who:'法律學院',flex:true,first:'報價單列「服務人員工作費（非上班時間，半日）」，設備問題找他們。',items:[],src:['venue']},
+  ];
+
+  const MARKS=[
+    {at:t(13,0),label:'13:00 開放報到'},
+    {at:t(16,0),label:'16:00 會員大會'},
+    {at:t(17,30),label:'17:30 晚餐'},
+    {at:t(18,0),label:'18:00 歸還場地',end:true},
+  ];
+
+  const PRE=[
+    {d:'12/11 五',p:['me'],txt:'領設備：筆電、簡報筆、服務學習時數章；順便確認 Type-C / HDMI 轉接頭'},
+    {d:'12/11 五',p:['me'],txt:'列印 12/10 更新版會務報告（陳昕請兆忻印），份數依會員 33 位加備份'},
+    {d:'12/11 五',p:['me'],txt:'三位發表人簡報檔先收齊，存現場筆電'},
+    {d:'12/11 五',p:['me'],txt:'列印報到桌「請自行簽到」告示一張（<a href="sign.html" target="_blank" rel="noopener">A4 檔案</a>），和簽到表一起帶'},
+    {d:'12/11 五',p:['xin','me'],txt:'準備收據本、印章、關防、找零；整理「已來信轉帳」名單（吳宗謀轉知、林峰寧、魏啟翔等）'},
+    {d:'12/11 五',p:['xin'],txt:'講者費現金 3 × 3,000 元：確認哪位老師帶現金；領據三張由兆忻準備'},
+    {d:'12/11 五',p:['me'],txt:'準備信封：講者費三個（各裝 3,000 元現金，寫上講者姓名）、另備幾個空白信封給收據與會費現金'},
+    {d:'12/10–11',p:['xin'],txt:'茶點：世紀茶點確認送達時間；杯子數量；向警衛借推車；講者瓶裝水',tbc:true},
+    {d:'12/10–11',p:['xin','me'],txt:'晚餐：貝倫坊是否先點餐、菜色限 10 項內；在王老師學生社團發文統計點餐；12 月截止後與店家調人數',tbc:true},
+    {d:'12/10–11',p:['xin'],txt:'會務報告四點待確認：秘書長報告是否列 11/27 王世安演講；7/27 後轉帳會費待存摺；講者費列法問惠先學姐；2025 紀錄當場請會員確認',tbc:true},
+    {d:'12/10–11',p:['xin','me'],txt:'郭晴入會案已列議程；確認她是否留下晚餐'},
+    {d:'12/11 五',p:['me','yu'],txt:'跟于潁約好 12:00 在霖澤館七樓會合；桌牌與海報由兆忻帶去現場交給她；說明當天四個主要崗位（報到、茶點、換場、場復），散會後一起走；問她要不要一起去晚餐',tbc:true},
+    {d:'備忘',p:['me'],txt:'宣傳 SOP：下次至少兩週前宣傳（陳韻如 12/5 提醒）。本次已張貼海報、去信姿穎助教與律師公會'},
+  ];
+  const POST=[
+    {d:'12/13 起',p:['me'],txt:'報帳：韻如老師代墊的場地及設備 8,750 與茶點 6,800 一次匯給老師；海報 1,100 兆忻自己報；講者費、晚餐、臨時支出依支出者分別處理（見「經費支出者」表）'},
+    {d:'12/13 起',p:['me'],txt:'歸還簡報筆（法學院租借設備）、筆電、時數章'},
+    {d:'12/13 起',p:['me','xin'],txt:'兩份簽到表、收據存根、領據掃描存檔；現金交陳昕入帳'},
+    {d:'12/13 起',p:['xin'],txt:'會員大會紀錄整理（含新會員郭晴、臨時動議）'},
+    {d:'12/13 起',p:['xin'],txt:'林老師換新提款卡、提供存摺後，核對 7/27 以後的轉帳會費並回信給會員'},
+    {d:'12/13 起',p:['me'],txt:'活動照片與簡短報導放學會網頁、法社中心網頁'},
+    {d:'12/13 起',p:['me','yu'],txt:'于潁工讀時數登記'},
+  ];
+  const tbcItems=[
+    ['陳昕','茶點送達時間、杯子數量、是否另備講者瓶裝水'],
+    ['陳昕','晚餐是否先點餐、菜色限 10 項；實到人數'],
+    ['陳昕、陳韻如','會務報告：是否列 11/27 王世安演講；7/27 後轉帳會費對帳；講者費列法；2025 紀錄確認'],
+    ['陳昕','林峰寧、魏啟翔等來信說已轉會費，尚無法核對'],
+    ['兆忻','陳昕幾點到場（圖上以 12:30 推估）'],
+    ['陳昕、兆忻','補收會費的時間：茶敘、報到或會員大會前，尚未定'],
+    ['兆忻','于潁要不要一起去晚餐（問她；去的話晚餐人數加一）'],
+    ['陳昕、兆忻','講者費 9,000 現金由哪位老師帶、晚餐由誰先付、會務報告與簽到表列印費算誰的'],
+  ];
+
+  // 經費支出者：payer 是 PEOPLE 或 PAYERS 的鍵；amt 為 null 表示未定
+  const PAYERS={yunru:{name:'韻如老師',color:'var(--c-people)'},teachers:{name:'老師們（待確認）',color:null}};
+  const EXP=[
+    {item:'場地及設備',amt:8750,payer:'yunru',note:'場地費、工作費與簡報筆設備費，依法學院報價單；韻如老師先代墊，會後一次報帳、一次匯給老師。'},
+    {item:'茶點（世紀茶點 60 份）',amt:6800,payer:'yunru',note:'原預算 7,000；韻如老師代墊，與場地費一起匯。'},
+    {item:'海報',amt:1100,payer:'me',note:'兆忻先出，自行報帳。'},
+    {item:'講者費（3 × 3,000）',amt:9000,payer:'teachers',note:'現金，當天交付並簽領據；陳昕 12/9 請老師們準備現金，由哪位老師帶尚未確認。',tbc:true},
+    {item:'晚餐（貝倫坊，約 15–16 位）',amt:null,payer:null,note:'已訂 20 位，實到人數與由誰先付都還沒定。',tbc:true},
+    {item:'會務報告、簽到表列印',amt:null,payer:'me',note:'兆忻在法社中心列印，是否另計費用待確認。',tbc:true},
+    {item:'當天臨時支出',amt:null,payer:null,note:'單據收齊，依誰先出的錢分別報帳。',tbc:true},
+  ];
+  (function(){
+    const tb=document.querySelector('#moneyTable tbody');const sums={};let sum=0;
+    const fmtAmt=n=>n.toLocaleString('zh-Hant-TW')+' 元';
+    EXP.forEach(e=>{
+      const who=e.payer?(PEOPLE[e.payer]||PAYERS[e.payer]):null;
+      const tr=document.createElement('tr');
+      const payer=who?'<b style="--pc:'+(who.color||'transparent')+'"'+(who.color?'':' class="tbc"')+'>'+who.name+'</b>':'<b class="tbc">未定</b>';
+      tr.innerHTML='<td>'+e.item+(e.tbc?'<small style="color:var(--warn)">待確認</small>':'')+'</td><td class="amt">'+(e.amt==null?'—':fmtAmt(e.amt))+'</td><td class="payer">'+payer+'</td><td class="note">'+e.note+'</td>';
+      tb.appendChild(tr);
+      if(e.amt){sum+=e.amt;if(who&&who.color){sums[who.name]=(sums[who.name]||0)+e.amt;}}
+    });
+    const tr=document.createElement('tr');tr.className='sum';
+    const by=Object.keys(sums).map(k=>k+' '+fmtAmt(sums[k])).join('；');
+    tr.innerHTML='<td>已知金額合計</td><td class="amt">'+fmtAmt(sum)+'</td><td class="payer" colspan="2" style="font-weight:500">'+by+'；講者費 9,000 待確認支出者</td>';
+    tb.appendChild(tr);
+  })();
+
+  T.forEach((x,i)=>{x.id=i;if(x.cat==='work'){x.who=x.p.map(k=>PEOPLE[k].name).join('、');}});
+  const order=[...T].sort((a,b)=>a.s-b.s||a.id-b.id);
+  const WORK=T.filter(x=>x.cat==='work');
+  const PK=Object.keys(PEOPLE);
+  const has=(x,p)=>p==='all'||(x.p||[]).includes(p);
+
+  // ---------- 單一完成狀態，所有區塊共用 ----------
+  const KEY='lhs1212-v4';
+  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}};
+  const kW=x=>'w:'+x.label, kPre=x=>'pre:'+x.txt, kPost=x=>'post:'+x.txt;
+  const isDone=k=>!!saved[k];
+  const listeners=[];
+  function onChange(f){listeners.push(f);}
+  // 伺服器同步：每個勾選項一份文件（done/<id>），所有人共用；沒連上時只存這台裝置
+  let db=null;
+  const syncEl=document.getElementById('sync');
+  function setStatus(msg,ok){syncEl.textContent=msg;syncEl.dataset.ok=ok?'1':'0';document.getElementById('resetNote').textContent=ok?'勾選存在伺服器上，三個人看到的是同一份。':'目前沒連上伺服器，勾選只存在這台裝置。';}
+  const hid=k=>{let h=5381;for(const ch of k)h=(Math.imul(h,33)^ch.codePointAt(0))>>>0;return 'd'+h.toString(16)+'_'+k.length;};
+  function setDone(k,v){
+    saved[k]=!!v;save();listeners.forEach(f=>f(k));
+    if(db){db.collection('done').doc(hid(k)).set({k:k,v:!!v,at:Date.now(),who:person}).catch(()=>setStatus('寫入伺服器失敗，這次只存本機',false));}
+  }
+  setStatus('連線中…',false);
+  (async()=>{
+    try{
+      if(typeof claude==='undefined'||!claude||!claude.use){setStatus('網頁版：勾選只存這台裝置',false);return;}
+      const d=await claude.use('db');
+      if(!d){setStatus('未登入或無權限：勾選只存這台裝置',false);return;}
+      db=d;
+      const timer=setTimeout(()=>setStatus('伺服器沒有回應，先用本機勾選',false),10000);
+      db.collection('done').onSnapshot(snap=>{
+        clearTimeout(timer);const changed=[];
+        (snap.docs||[]).forEach(ds=>{const x=ds.data();if(!x||typeof x.k!=='string')return;if(!!saved[x.k]!==!!x.v){saved[x.k]=!!x.v;changed.push(x.k);}});
+        save();const cache=snap.metadata&&snap.metadata.fromCache;
+        setStatus(cache?'已連線（快取）':'已同步伺服器',true);
+        changed.forEach(k=>listeners.forEach(f=>f(k)));
+      },()=>{clearTimeout(timer);setStatus('伺服器讀取失敗，先用本機勾選',false);});
+    }catch(e){setStatus('連不上伺服器：勾選只存這台裝置',false);}
+  })();
+  const toastEl=document.getElementById('toast');let toastT;
+  function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),1600);}
+
+  // ---------- 人員切換（全頁共用） ----------
+  const PKEY='lhs1212-person';
+  let person=localStorage.getItem(PKEY)||'all';if(person!=='all'&&!PEOPLE[person])person='all';
+  const personListeners=[];
+  function setPerson(p){person=p;try{localStorage.setItem(PKEY,p);}catch(e){}document.querySelectorAll('[data-person]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.person===p)));document.body.dataset.person=p;personListeners.forEach(f=>f());}
+  document.querySelectorAll('[data-person]').forEach(b=>b.addEventListener('click',()=>setPerson(b.dataset.person)));
+  const personLabel=()=>person==='all'?'三人':PEOPLE[person].name;
+
+  // ---------- 進度 ----------
+  function renderProgress(){
+    const w=WORK.filter(x=>has(x,person)), pre=PRE.filter(x=>has(x,person)), post=POST.filter(x=>has(x,person));
+    const dm=w.filter(x=>isDone(kW(x))).length, dp=pre.filter(x=>isDone(kPre(x))).length, dq=post.filter(x=>isDone(kPost(x))).length;
+    const set=(id,bid,d,n)=>{document.getElementById(id).textContent=d+' / '+n;document.getElementById(bid).style.width=(n?d/n*100:0)+'%';};
+    set('pMe','bMe',dm,w.length);set('pPre','bPre',dp,pre.length);set('pPost','bPost',dq,post.length);
+    document.getElementById('pWho').textContent=personLabel()+'當天的工作';
+    document.getElementById('topProg').textContent=personLabel()+'　今日 '+dm+'/'+w.length+'　會前 '+dp+'/'+pre.length+'　會後 '+dq+'/'+post.length;
+    document.getElementById('cntPre').textContent=dp+' / '+pre.length+' 完成';
+    document.getElementById('cntPost').textContent=dq+' / '+post.length+' 完成';
+    document.getElementById('cntList').textContent=personLabel()+'的工作 '+dm+' / '+w.length+' 完成';
+    // 每人小計
+    document.getElementById('perPerson').innerHTML=PK.map(k=>{const ww=WORK.filter(x=>has(x,k));const d=ww.filter(x=>isDone(kW(x))).length;return '<button type="button" data-person="'+k+'" aria-pressed="'+(person===k)+'" style="--pc:'+PEOPLE[k].color+'"><b>'+PEOPLE[k].name+'</b><span>'+d+' / '+ww.length+'</span></button>';}).join('');
+    document.querySelectorAll('#perPerson [data-person]').forEach(b=>b.addEventListener('click',()=>setPerson(b.dataset.person)));
+  }
+  onChange(renderProgress);personListeners.push(renderProgress);
+
+  // ---------- 圖例 ----------
+  const legend=document.getElementById('legend');
+  [['venue','場地'],['agenda','正式議程'],['assembly','會員大會']].forEach(([k,n])=>{const s=document.createElement('span');s.innerHTML='<i style="background:'+CATS[k].color+'"></i>'+n;legend.appendChild(s);});
+  PK.forEach(k=>{const s=document.createElement('span');s.innerHTML='<i style="background:'+PEOPLE[k].color+'"></i>'+PEOPLE[k].name;legend.appendChild(s);});
+  legend.insertAdjacentHTML('beforeend','<span><i style="background:var(--c-people)"></i>其他在場</span><span><i class="flex"></i>彈性／持續</span><span><i class="tbc"></i>時間未定</span><span><i style="width:3px;height:14px;border-radius:0;background:var(--warn)"></i>硬時間點</span>');
+
+  // ---------- vis-timeline：工作分工拆成三列 ----------
+  const groupDefs=[
+    {id:'venue',content:'<b>場地</b><small>借用、場佈、歸還</small>',style:'--lc:var(--c-venue)'},
+    {id:'agenda',content:'<b>正式議程</b><small>對外公告版</small>',style:'--lc:var(--c-agenda)'},
+    {id:'assembly',content:'<b>會員大會</b><small>16:00–17:00 各案（推估）</small>',style:'--lc:var(--c-assembly)'},
+    ...PK.map(k=>({id:'w-'+k,content:'<b>'+PEOPLE[k].name+'</b><small>'+PEOPLE[k].full.replace(/^.*?（/,'（')+'</small>',style:'--lc:'+PEOPLE[k].color})),
+    {id:'people',content:'<b>其他在場</b><small>老師、講者、服務人員</small>',style:'--lc:var(--c-people)'},
+  ];
+  const groups=new vis.DataSet(groupDefs.map((g,i)=>({...g,order:i,className:(i%2?'g-alt':'')})));
+  function itemCls(x,pk){return (pk?'c-work p-'+pk:'c-'+x.cat)+(x.flex?' flex':'')+(x.tbc?' tbc':'')+(x.cat==='work'&&isDone(kW(x))?' done':'');}
+  const visItems=[];
+  T.forEach(x=>{
+    const base={start:toDate(x.s),end:toDate(Math.max(x.e,x.s+8)),content:((x.e-x.s)>=20?'<span class="t">'+fmt(x.s)+'</span>':'')+x.label,title:fmt(x.s)+'–'+fmt(x.e)+'　'+x.label+(x.who?'　｜　'+x.who:'')};
+    if(x.cat==='work'){x.p.forEach(pk=>visItems.push({...base,id:x.id+':'+pk,tid:x.id,pk,group:'w-'+pk,className:itemCls(x,pk)}));}
+    else visItems.push({...base,id:String(x.id),tid:x.id,group:x.cat,className:itemCls(x)});
+  });
+  const items=new vis.DataSet(visItems);
+  const narrow=()=>window.innerWidth<761;
+  const tl=new vis.Timeline(document.getElementById('tl'),items,groups,{
+    min:toDate(START),max:toDate(END),start:toDate(START),end:toDate(narrow()?t(14,0):t(16,0)),
+    zoomMin:30*60*1000,zoomMax:(END-START)*60*1000,
+    stack:true,selectable:true,editable:false,multiselect:false,
+    orientation:{axis:'top',item:'top'},
+    showCurrentTime:true,horizontalScroll:true,zoomKey:'ctrlKey',verticalScroll:false,
+    margin:{item:{horizontal:0,vertical:5},axis:6},
+    format:{minorLabels:{minute:'HH:mm',hour:'HH:mm'},majorLabels:{hour:'12/12（六）',minute:'12/12（六）'}},
+    groupHeightMode:'auto',locale:'en',xss:{disabled:true},tooltip:{followMouse:true,overflowMethod:'cap'}
+  });
+  MARKS.forEach((m,i)=>{tl.addCustomTime(toDate(m.at),'m'+i);tl.setCustomTimeMarker(m.label,'m'+i,false);});
+  tl.on('select',p=>{if(p.items&&p.items.length){const it=items.get(p.items[0]);openDetail(it.tid);}});
+  tl.on('rangechanged',p=>{if(p.byUser)document.querySelectorAll('#chart .seg button').forEach(o=>o.setAttribute('aria-pressed','false'));});
+  onChange(k=>{if(!k.startsWith('w:'))return;const x=WORK.find(y=>kW(y)===k);if(!x)return;x.p.forEach(pk=>items.update({id:x.id+':'+pk,className:itemCls(x,pk)}));});
+  function applyPersonToChart(){
+    PK.forEach(k=>groups.update({id:'w-'+k,visible:person==='all'||person===k}));
+    const ctx=document.getElementById('ctxRows').checked;
+    ['venue','agenda','assembly','people'].forEach(g=>groups.update({id:g,visible:person==='all'||ctx}));
+  }
+  personListeners.push(applyPersonToChart);
+  document.getElementById('ctxRows').addEventListener('change',applyPersonToChart);
+  document.querySelectorAll('#chart .seg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#chart .seg button').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+    const w=b.dataset.win;if(w==='all'){tl.setWindow(toDate(START),toDate(END));return;}
+    const [a,c]=w.split(',').map(s=>{const [h,m]=s.split(':').map(Number);return t(h,m||0);});tl.setWindow(toDate(a),toDate(c));
+  }));
+  document.getElementById('toNow').addEventListener('click',()=>{
+    if(!isDay()){toast('今天不是活動日，現在時間線 12/12 當天才會出現');return;}
+    const m=nowMin();if(m<START||m>END){toast('現在不在 12:00–19:30 之間');return;}
+    tl.setWindow(toDate(Math.max(START,m-60)),toDate(Math.min(END,m+90)));
+  });
+
+  // ---------- 細節視窗 ----------
+  const dlg=document.getElementById('dlg');let cur=-1;
+  const dlgDone=document.getElementById('dlgDone');
+  const catChip=x=>x.cat==='work'?x.p.map(k=>'<span class="chip" style="background:'+PEOPLE[k].color+'">'+PEOPLE[k].name+'</span>').join(''):'<span class="chip" style="background:'+CATS[x.cat].color+'">'+CATS[x.cat].name+'</span>';
+  function openDetail(id){
+    const x=T[id];cur=order.indexOf(x);
+    document.getElementById('dlgTitle').textContent=x.label;
+    const tags=[];if(x.est)tags.push('<span style="color:var(--warn)">時間為推估</span>');if(x.flex)tags.push('彈性／持續');if(x.tbc)tags.push('<span style="color:var(--warn)">尚未定案</span>');
+    document.getElementById('dlgBody').innerHTML=
+      '<div class="meta">'+catChip(x)+'<b style="font-variant-numeric:tabular-nums;color:var(--ink)">'+fmt(x.s)+'–'+fmt(x.e)+'</b><span>'+(x.e-x.s)+' 分鐘</span>'+tags.map(s=>'<span>'+s+'</span>').join('')+'</div>'
+      +(x.who?'<div class="meta">'+(x.cat==='work'?'負責：':'負責／在場：')+x.who+'</div>':'')
+      +'<p style="margin:0">'+x.first+'</p>'
+      +(x.items.length?'<ul>'+x.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'')
+      +'<div class="src">出處：'+x.src.map(k=>SRC[k]).join('；')+'</div>';
+    document.getElementById('dlgPrev').disabled=cur<=0;document.getElementById('dlgNext').disabled=cur>=order.length-1;
+    if(x.cat==='work'){dlgDone.hidden=false;const lab=()=>dlgDone.textContent=isDone(kW(x))?'取消完成':'標記完成';lab();dlgDone.onclick=()=>{setDone(kW(x),!isDone(kW(x)));lab();toast(isDone(kW(x))?'已完成：'+x.label:'已取消：'+x.label);};}
+    else{dlgDone.hidden=true;dlgDone.onclick=null;}
+    if(!dlg.open)dlg.showModal();
+  }
+  document.getElementById('dlgClose').addEventListener('click',()=>dlg.close());
+  document.getElementById('dlgPrev').addEventListener('click',()=>{if(cur>0)openDetail(order[cur-1].id);});
+  document.getElementById('dlgNext').addEventListener('click',()=>{if(cur<order.length-1)openDetail(order[cur+1].id);});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('close',()=>tl.setSelection([]));
+
+  // ---------- 待定 ----------
+  const tbcEl=document.getElementById('tbclist');
+  tbcItems.forEach(r=>{const d=document.createElement('div');d.innerHTML='<span class="who">'+r[0]+'</span><span>'+r[1]+'</span>';tbcEl.appendChild(d);});
+
+  // ---------- 流程清單 ----------
+  const filters=document.getElementById('filters');const active=new Set(Object.keys(CATS));
+  Object.keys(CATS).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=CATS[k].name;b.setAttribute('aria-pressed','true');b.style.setProperty('--fc',CATS[k].color);
+    b.addEventListener('click',()=>{if(active.has(k)&&active.size>1)active.delete(k);else active.add(k);b.setAttribute('aria-pressed',String(active.has(k)));renderList();});filters.appendChild(b);});
+  const list=document.getElementById('list');
+  function renderList(){
+    list.innerHTML='';let lastHour=-1;const nm=isDay()?nowMin():-1;
+    order.filter(x=>active.has(x.cat)&&(x.cat!=='work'||has(x,person))).forEach(x=>{
+      const hr=Math.floor(x.s/60);
+      if(hr!==lastHour){lastHour=hr;const h=document.createElement('div');h.className='hourhead';h.textContent=String(hr).padStart(2,'0')+':00';list.appendChild(h);}
+      const it=document.createElement('div');it.className='item'+(x.cat==='work'&&isDone(kW(x))?' done':'')+(nm>=x.s&&nm<x.e?' now':'');it.dataset.id=x.id;
+      const tags=(x.est?'<span class="chip soft">推估</span>':'')+(x.tbc?'<span class="chip soft" style="color:var(--warn)">未定</span>':'')+(x.flex?'<span class="chip soft">彈性</span>':'');
+      it.innerHTML='<div class="when">'+fmt(x.s)+'–'+fmt(x.e)+'<small>'+(x.e-x.s)+' 分鐘</small></div>'
+        +'<div class="main"><div class="ttl">'+(x.cat==='work'?'<button type="button" class="done-toggle" role="checkbox" aria-checked="'+isDone(kW(x))+'" aria-label="完成：'+x.label+'">✓</button>':'')+catChip(x)+'<span class="lbl">'+x.label+'</span>'+tags+'</div>'
+        +(x.who&&x.cat!=='work'?'<div class="who">'+x.who+'</div>':'')+'<div class="first">'+x.first+'</div>'
+        +(x.items.length?'<details><summary>更多</summary><ul>'+x.items.map(i=>'<li>'+i+'</li>').join('')+'</ul><div class="src">出處：'+x.src.map(k=>SRC[k]).join('；')+'</div></details>':'<div class="src">出處：'+x.src.map(k=>SRC[k]).join('；')+'</div>')+'</div>';
+      const tg=it.querySelector('.done-toggle');if(tg)tg.addEventListener('click',()=>{setDone(kW(x),!isDone(kW(x)));});
+      list.appendChild(it);
+    });
+  }
+  renderList();personListeners.push(renderList);
+  onChange(k=>{if(!k.startsWith('w:'))return;list.querySelectorAll('.item').forEach(it=>{const x=T[it.dataset.id];if(kW(x)!==k)return;const d=isDone(k);it.classList.toggle('done',d);const tg=it.querySelector('.done-toggle');if(tg)tg.setAttribute('aria-checked',String(d));});});
+  document.getElementById('listNow').addEventListener('click',()=>{
+    if(!isDay()){toast('今天不是活動日');return;}
+    const m=nowMin();const el=[...list.querySelectorAll('.item')].find(el=>T[el.dataset.id].e>m);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'center'});else toast('已超過最後一項');
+  });
+
+  // ---------- 待辦 ----------
+  function todo(el,arr,keyFn){
+    arr.forEach(x=>{
+      const k=keyFn(x);const row=document.createElement('label');row.className='row'+(isDone(k)?' done':'');row.dataset.p=x.p.join(' ');
+      const inp=document.createElement('input');inp.type='checkbox';inp.checked=isDone(k);inp.style.cssText='accent-color:var(--accent);width:20px;height:20px;margin:2px 0 0';
+      const txt=document.createElement('span');txt.className='txt';txt.innerHTML=x.txt+(x.tbc?'<span class="tbc">待定</span>':'')+'<span class="who">'+x.d+'　'+x.p.map(k=>'<i class="pchip" style="--pc:'+PEOPLE[k].color+'">'+PEOPLE[k].name+'</i>').join('')+'</span>';
+      inp.addEventListener('change',()=>setDone(k,inp.checked));
+      row.appendChild(inp);row.appendChild(txt);el.appendChild(row);
+      onChange(ck=>{if(ck!==k)return;inp.checked=isDone(k);row.classList.toggle('done',isDone(k));});
+      personListeners.push(()=>{row.hidden=!has(x,person);});
+      row.hidden=!has(x,person);
+    });
+  }
+  todo(document.getElementById('pre'),PRE,kPre);todo(document.getElementById('post'),POST,kPost);
+  let resetArmed=false;
+  document.getElementById('resetAll').addEventListener('click',()=>{
+    const b=document.getElementById('resetAll');
+    if(!resetArmed){resetArmed=true;b.textContent='再按一次確認清除';setTimeout(()=>{resetArmed=false;b.textContent='清除所有勾選';},3000);return;}
+    const keys=Object.keys(saved).filter(k=>saved[k]);keys.forEach(k=>setDone(k,false));resetArmed=false;b.textContent='清除所有勾選';toast('已清除所有勾選');
+  });
+
+  // ---------- 交叉表：每人一欄 ----------
+  const agenda=T.filter(x=>x.cat==='agenda').sort((a,b)=>a.s-b.s);
+  const slots=[{s:t(12,0),e:t(13,0),label:'（場佈，對外未開始）',who:'—'}].concat(agenda.map(a=>({s:a.s,e:a.e,label:a.label,who:a.who||'—',brk:/茶敘|休息/.test(a.label)}))).concat([{s:t(17,0),e:t(17,30),label:'（對外已結束，場復）',who:'—'}]).sort((a,b)=>a.s-b.s);
+  const overlap=(x,s,e)=>x.s<e&&x.e>s;
+  const thead=document.querySelector('#crossTable thead tr');
+  thead.innerHTML='<th style="width:104px">時間</th><th>正式議程</th><th>台上 / 主持</th>'+PK.map(k=>'<th class="pc-'+k+'" style="border-top:3px solid '+PEOPLE[k].color+'">'+PEOPLE[k].name+'</th>').join('')+'<th>其他在場</th>';
+  const tb=document.querySelector('#crossTable tbody');const rowsTxt=[];
+  slots.forEach(sl=>{
+    const ppl=T.filter(x=>x.cat==='people'&&overlap(x,sl.s,sl.e)).map(x=>x.label.replace(/（.*?）/g,''));
+    const tr=document.createElement('tr');if(sl.brk)tr.className='break';
+    tr.innerHTML='<td class="time">'+fmt(sl.s)+'–'+fmt(sl.e)+'</td><td>'+sl.label+'</td><td>'+sl.who+'</td>';
+    const cells=[];
+    PK.forEach(k=>{
+      const mine=WORK.filter(x=>has(x,k)&&overlap(x,sl.s,sl.e));const td=document.createElement('td');td.className='pc-'+k;
+      if(mine.length){const box=document.createElement('div');box.className='mine';mine.forEach(x=>{const key=kW(x);const lab=document.createElement('label');lab.className=isDone(key)?'done':'';const inp=document.createElement('input');inp.type='checkbox';inp.checked=isDone(key);inp.addEventListener('change',()=>setDone(key,inp.checked));const sp=document.createElement('span');sp.textContent=x.label;lab.appendChild(inp);lab.appendChild(sp);box.appendChild(lab);onChange(ck=>{if(ck!==key)return;inp.checked=isDone(key);lab.className=isDone(key)?'done':'';});});td.appendChild(box);}else td.textContent='—';
+      tr.appendChild(td);cells.push(mine.map(x=>x.label).join('；')||'—');
+    });
+    const tp=document.createElement('td');tp.textContent=ppl.join('、')||'—';tr.appendChild(tp);tb.appendChild(tr);
+    rowsTxt.push([fmt(sl.s)+'–'+fmt(sl.e),sl.label,sl.who,...cells,ppl.join('、')||'—'].join('\t'));
+  });
+  document.getElementById('copyTable').addEventListener('click',async()=>{const btn=document.getElementById('copyTable');try{await navigator.clipboard.writeText([['時間','正式議程','台上/主持',...PK.map(k=>PEOPLE[k].name),'其他在場'].join('\t')].concat(rowsTxt).join('\n'));btn.textContent='已複製';}catch(e){btn.textContent='瀏覽器不允許複製，請手動選取';}setTimeout(()=>btn.textContent='複製成純文字',2000);});
+
+  // ---------- 導覽高亮 ----------
+  const navLinks=[...document.querySelectorAll('.top nav a, .bottom nav a')];
+  const secs=['overview','chart','timeline','todo','cross','sources'].map(id=>document.getElementById(id));
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id='#'+e.target.id;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id||(id==='#sources'&&a.getAttribute('href')==='#cross'&&a.closest('.bottom'))));});},{rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(s=>s&&io.observe(s));
+  }
+  setPerson(person);
+  setInterval(()=>{if(isDay())renderList();},60000);
+
+  // ---------- 安裝成桌面 App（Claude 桌面版） ----------
+  (async()=>{
+    try{
+      if(typeof claude==='undefined'||!claude||!claude.use)return;
+      const desktop=await claude.use('desktop');if(!desktop||!desktop.install)return;
+      const btn=document.getElementById('installBtn');
+      if(desktop.app&&desktop.app.dock){
+        // 已在獨立視窗裡：畫一顆圖示、設定視窗
+        try{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+          g.fillStyle='#1f5e4a';g.beginPath();g.roundRect(0,0,256,256,56);g.fill();
+          g.fillStyle='#f3f2ec';g.font='700 118px "Noto Serif TC","PingFang TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('12',128,96);
+          g.fillStyle='#e38a70';g.fillRect(40,160,176,14);g.fillStyle='#f3f2ec';g.fillRect(40,190,120,14);g.fillRect(40,220,80,14);
+          desktop.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{});}catch(e){}
+        desktop.window.setOptions({width:1180,height:860,minWidth:360,minHeight:520}).catch(()=>{});
+        return;
+      }
+      const offer=async st=>{
+        if(st==='opened'||st==='cancelled')return;
+        const canOpen=st==='installed'&&desktop.install.open;
+        if(canOpen||st==='available'){btn.hidden=false;btn.textContent=canOpen?'開啟桌面 App':'安裝成桌面 App';btn.onclick=()=>desktop.install[canOpen?'open':'request']().then(offer).catch(()=>{});}
+        else btn.hidden=true;
+      };
+      offer(await desktop.install.state());
+    }catch(e){}
+  })();
+})();
+</script>
+</body>
+</html>
